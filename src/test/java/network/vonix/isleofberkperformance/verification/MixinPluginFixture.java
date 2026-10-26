@@ -23,7 +23,6 @@ public final class MixinPluginFixture {
     private static final String PLUGIN_CLASS =
             "network.vonix.isleofberkperformance.IsleOfBerkPerformanceMixinPlugin";
     private static final String PASSENGER_MIXIN = "PassengerLayerMixin";
-    private static final String STRUCTURE_CACHE_MIXIN = "StructureManagerCacheMixin";
 
     private static final Set<String> EXPECTED_OVERLAP = Set.of(
             "GronckleModelResourceMixin",
@@ -70,8 +69,6 @@ public final class MixinPluginFixture {
                 "plugin must retain exact Variant Loader 2.7.0 gating");
         require(IsleOfBerkPerformanceMixinPlugin.PASSENGER_LAYER_TARGET_DESCRIPTOR.contains("GeoEntityRenderer"),
                 "passenger target descriptor must remain explicit");
-        require(IsleOfBerkPerformanceMixinPlugin.isStructureManagerCacheMixin(STRUCTURE_CACHE_MIXIN),
-                "structure cache mixin name must remain explicit");
 
         Class<?> pluginType = Class.forName(PLUGIN_CLASS);
         require(IMixinConfigPlugin.class.isAssignableFrom(pluginType),

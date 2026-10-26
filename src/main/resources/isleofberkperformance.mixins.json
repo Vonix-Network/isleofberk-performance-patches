@@ -13,8 +13,7 @@
     "DragonFollowPlayerFlyingMixin",
     "ADragonEggBaseMixin",
     "ShockEffectMixin",
-    "FlyNodeEvaluatorMixin",
-    "StructureManagerCacheMixin"
+    "FlyNodeEvaluatorMixin"
   ],
   "client": [
     "GronckleRenderMixin",
