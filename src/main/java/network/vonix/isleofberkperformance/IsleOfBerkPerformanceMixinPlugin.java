@@ -24,8 +24,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Skips resource-path Mixins that overlap Variant Loader (13 dragon model-resource Mixins,
- * 3 egg geo Mixins, and the Deadly Nadder wing-layer Mixin) when {@code iobvariantloader}
+ * Skips the 17 resource-path Mixins that overlap Variant Loader (13 dragon model-resource
+ * Mixins, 3 egg geo Mixins, and the Deadly Nadder wing-layer Mixin) when {@code iobvariantloader}
  * is installed. Variant Loader replaces the same resource methods, so the
  * {@code NEW ResourceLocation} Redirects would have no injection point. Other Mixins stay applied.
  */
@@ -205,7 +205,7 @@ public final class IsleOfBerkPerformanceMixinPlugin implements IMixinConfigPlugi
     }
 
     /**
-     * Combined gate with an independently computed target fingerprint. The thirteen resource
+     * Combined gate with an independently computed target fingerprint. The seventeen resource
      * Mixins are skipped for any present Variant Loader metadata. The passenger Mixin also
      * requires exact 2.7.0 metadata, target class fingerprint, and static method shape.
      */

@@ -53,7 +53,7 @@ versionRange="[3.0.57,3.0.58)"
 ordering="AFTER"
 side="BOTH"
 
-# Optional Variant Loader presence integration. The 13 overlap Mixins are
+# Optional Variant Loader presence integration. The 17 resource-path overlap Mixins are
 # skipped for any present version; the passenger Mixin remains exact-gated.
 [[dependencies.isleofberkperformance]]
 modId="iobvariantloader"
