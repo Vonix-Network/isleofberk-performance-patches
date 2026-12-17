@@ -4,7 +4,40 @@ All notable changes to Isle of Berk Performance Patches are documented here. The
 
 ## [Unreleased]
 
-No changes beyond the current 1.3.7 development candidate are recorded.
+No changes beyond the current 1.4.0 development candidate are recorded.
+
+## [1.4.0] — unreleased client-performance candidate, December 16, 2026
+
+This candidate continues the main 1.3.7 source line and keeps the companion-only boundary.
+It does not include the separate 1.3.8 StructureManager cache candidate branch.
+
+### Fixed
+
+- Fixed 5 dragon model texture Mixins (`GronckleModel`, `LightFuryModel`, `StingerModel`,
+  `TerribleTerrorModel`, `TripleStrykeModel`) whose `(String,String)` handlers did not match the
+  one-argument `ResourceLocation` constructor; they now use `RenderResourceCache.oneArg` with the
+  43 new one-argument dragon texture entries (46 total one-argument entries including 3 pre-existing glow textures).
+- Removed the two invalid SpeedStinger texture redirects (those models return static constants).
+- Added `FuryBoltModel` texture caching; added fixed geo caching for all three egg models
+  (`SmallEggModel`, `MediumEggModel`, `ADragonLargeEggModel`); added Deadly Nadder wing-membrane
+  texture caching. Egg geo and wing-layer Mixins join the Variant Loader skip set (17 resource-path
+  Mixins total).
+- Declared the Mixin refmap as a `compileJava` output so Gradle build-cache restores it.
+
+### Added (client/network performance)
+
+- Vehicle-gated `ADragonBase.updateClientControls` and `TerribleTerror.updateClientControls`:
+  unridden client-side dragons no longer send four control packets every tick.
+- Vehicle-gated Stinger ram-state packet; flap-state packet now sent only when its boolean changes.
+- Replaced per-tick recursive block-scan loops (`ADragonBase.airSpaceMechanics`/`onGroundMechanics`,
+  `ADragonBaseFlyingRideable.onGroundMechanics`, `TerribleTerror.onGroundMechanics`) with exact
+  last-iteration evaluation using `DragonGroundChecks` (164-combination equivalence fixture).
+- Skipped the unconditional per-tick projectile-user throat-position calculation when no player is
+  controlling the dragon.
+- Replaced per-spawn/per-packet `new Random()` with `ThreadLocalRandom` in the 7 IoB particle
+  constructors and the shock-particle packet handler.
+- Added `DragonGroundChecksFixture` and `MixinResolveFixture` (resolves 124 method selectors,
+  59 NEW redirect descriptors, 6 INVOKE targets, and 1 accessor against the original IoB jar).
 
 ## [1.3.7] — unpublished development candidate, September 4, 2026
 

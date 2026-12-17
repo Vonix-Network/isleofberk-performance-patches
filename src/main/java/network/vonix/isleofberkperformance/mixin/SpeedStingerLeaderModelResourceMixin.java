@@ -15,10 +15,6 @@ public abstract class SpeedStingerLeaderModelResourceMixin {
         return RenderResourceCache.twoArg(namespace, path);
     }
 
-    @Redirect(method = "getTextureLocation(Lcom/GACMD/isleofberk/entity/dragons/speedstingerleader/SpeedStingerLeader;)Lnet/minecraft/resources/ResourceLocation;", at = @At(value = "NEW", target = "net/minecraft/resources/ResourceLocation"), remap = false)
-    private ResourceLocation vonix$cacheTextureResource(String namespace, String path) {
-        return RenderResourceCache.twoArg(namespace, path);
-    }
 
     @Redirect(method = "getAnimationFileLocation(Lcom/GACMD/isleofberk/entity/dragons/speedstingerleader/SpeedStingerLeader;)Lnet/minecraft/resources/ResourceLocation;", at = @At(value = "NEW", target = "net/minecraft/resources/ResourceLocation"), remap = false)
     private ResourceLocation vonix$cacheAnimationResource(String namespace, String path) {

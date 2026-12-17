@@ -45,6 +45,13 @@ mixin {
     config 'isleofberkperformance.mixins.json'
 }
 
+// Mixin's annotation processor writes the refmap into build/tmp/compileJava, outside the
+// task's default class output. Declare it so Gradle's build cache restores it alongside the
+// compiled classes (a cached compileJava without this file produces a refmap-less jar).
+tasks.named('compileJava').configure {
+    outputs.file(file("${buildDir}/tmp/compileJava/isleofberkperformance.refmap.json"))
+}
+
 repositories {
     mavenCentral()
     flatDir { dirs 'libs' }
@@ -231,6 +238,25 @@ tasks.named('check').configure {
     dependsOn 'passengerRenderCompanionFixture'
     dependsOn 'mixinPluginFixture'
     dependsOn 'structureManagerCacheFixture'
+    dependsOn 'dragonGroundChecksFixture'
+    dependsOn 'mixinResolveFixture'
+}
+
+tasks.register('dragonGroundChecksFixture', JavaExec) {
+    group = 'verification'
+    description = 'Exhaustively checks the ground/air scan boolean reductions against upstream expressions.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'network.vonix.isleofberkperformance.verification.DragonGroundChecksFixture'
+    dependsOn testClasses
+}
+
+tasks.register('mixinResolveFixture', JavaExec) {
+    group = 'verification'
+    description = 'Resolves Mixin selectors, constructor descriptors, and accessors against the original IoB jar.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'network.vonix.isleofberkperformance.verification.MixinResolveFixture'
+    args = [file("${projectDir}/libs/isleofberk-${iobVersion}.jar").absolutePath]
+    dependsOn testClasses
 }
 
 tasks.register('boneCacheFixture', JavaExec) {

@@ -16,8 +16,8 @@ public abstract class TerribleTerrorModelResourceMixin {
     }
 
     @Redirect(method = "getTextureLocation(Lcom/GACMD/isleofberk/entity/dragons/terrible_terror/TerribleTerror;)Lnet/minecraft/resources/ResourceLocation;", at = @At(value = "NEW", target = "net/minecraft/resources/ResourceLocation"), remap = false)
-    private ResourceLocation vonix$cacheTextureResource(String namespace, String path) {
-        return RenderResourceCache.twoArg(namespace, path);
+    private ResourceLocation vonix$cacheTextureResource(String value) {
+        return RenderResourceCache.oneArg(value);
     }
 
     @Redirect(method = "getAnimationFileLocation(Lcom/GACMD/isleofberk/entity/dragons/terrible_terror/TerribleTerror;)Lnet/minecraft/resources/ResourceLocation;", at = @At(value = "NEW", target = "net/minecraft/resources/ResourceLocation"), remap = false)

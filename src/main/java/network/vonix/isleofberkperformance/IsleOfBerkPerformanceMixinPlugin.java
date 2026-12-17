@@ -24,9 +24,10 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Skips the 13 dragon model-resource Mixins when {@code iobvariantloader} is installed.
- * Variant Loader replaces the same resource methods, so the {@code NEW ResourceLocation}
- * Redirects have no injection point. Other Mixins stay applied.
+ * Skips resource-path Mixins that overlap Variant Loader (13 dragon model-resource Mixins,
+ * 3 egg geo Mixins, and the Deadly Nadder wing-layer Mixin) when {@code iobvariantloader}
+ * is installed. Variant Loader replaces the same resource methods, so the
+ * {@code NEW ResourceLocation} Redirects would have no injection point. Other Mixins stay applied.
  */
 public final class IsleOfBerkPerformanceMixinPlugin implements IMixinConfigPlugin {
     public static final String VARIANT_LOADER_MOD_ID = "iobvariantloader";
@@ -80,7 +81,11 @@ public final class IsleOfBerkPerformanceMixinPlugin implements IMixinConfigPlugi
             "SkrillModelResourceMixin",
             "SpeedStingerModelResourceMixin",
             "SpeedStingerLeaderModelResourceMixin",
-            "ZippleBackModelResourceMixin"
+            "ZippleBackModelResourceMixin",
+            "SmallEggGeoResourceMixin",
+            "MediumEggModelResourceMixin",
+            "ADragonLargeEggModelResourceMixin",
+            "DeadlyNadderWingLayerResourceMixin"
     );
 
     /**

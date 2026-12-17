@@ -11,13 +11,12 @@ A standalone Forge Mixin companion for **Isle of Berk 1.2.0** on **Minecraft 1.1
 
 ## Current public status
 
-This repository's `main` source snapshot tracks the **1.3.7 development candidate**. It is public source status, not a release announcement:
+This repository's `main` source snapshot tracks the **1.4.0 development candidate** (unreleased). It is public source status, not a release announcement:
 
-- Latest tagged stable release: **v1.3.4**, published August 29, 2026.
-- 1.3.5, 1.3.6, and 1.3.7 are unpublished candidate iterations for the StructureManager cache work.
-- The 1.3.7 candidate artifact is **85,892 bytes**, SHA-256 `389d6576ad09bca8406af889f470903ad6af93a9b4fa0aa3c61a8eb8f7d29acf`.
-- The live Isle of Berk server was observed running the 1.3.7 JAR on September 4, 2026. Early memory readings were below the earlier high-water mark, but the post-restart window was short and matched performance/heap evidence is not available.
-- Do not interpret the 1.3.7 source snapshot as accepted, released, deployed, or proven to fix a memory leak.
+- Latest tagged stable release: **v1.3.4**, published August 29, 2026; the separate 1.3.8 candidate was published September 14, 2026 on its own branch.
+- 1.4.0 continues the main 1.3.7 line with client-side packet/tick/resource optimizations. It does not include the separate 1.3.8 StructureManager cache candidate branch.
+- The 1.4.0 candidate consumes the verified 1.3.7 performance work and has recorded clean `check build`, Mixin resolution, and packaged JAR audit evidence.
+- Do not interpret the 1.4.0 source snapshot as released, deployed, or performance-proof evidence until verified on a client and server.
 
 See [STATUS.md](STATUS.md) for the evidence-bound public status and [CHANGELOG.md](CHANGELOG.md) for the complete version history.
 
@@ -28,7 +27,7 @@ See [STATUS.md](STATUS.md) for the evidence-bound public status and [CHANGELOG.m
 - Isle of Berk exactly `1.2.0`; dependency range `[1.2.0,1.2.0.1)`
 - GeckoLib Forge `3.0.57`; dependency range `[3.0.57,3.0.58)`
 - Java `17`
-- Optional Variant Loader integration; the 13 overlapping model-resource Mixins are skipped whenever `iobvariantloader` is present, while the passenger-render guard remains exact-gated to the validated 2.7.0 target and physical client side
+- Optional Variant Loader integration; the 17 overlapping resource-path Mixins are skipped whenever `iobvariantloader` is present, while the passenger-render guard remains exact-gated to the validated 2.7.0 target and physical client side
 
 Install the same performance-patch version on both client and server for multiplayer. Client renderer/resource Mixins affect client rendering only.
 
@@ -45,6 +44,7 @@ The current source carries the verified companion work from the earlier release 
 - Client packet-handler lookup reuse without changing packet order or RNG consumption.
 - Variant Loader presence-aware resource-overlap gating and exact passenger-render compatibility gating.
 - Server-only StructureManager parsed-template cache replacement using a bounded Guava `softValues()` map, applied after the normal higher-priority replacement path.
+- Vehicle-gated client control/Stinger packets, change-driven flap-state packets, single-pass ground/air checks, lazy unridden throat-position calculation, ThreadLocalRandom particle/shock randomness, and completed fixed-resource caching (dragon textures, egg geo, wing membranes, FuryBolt texture).
 
 ## 1.3.7 StructureManager candidate
 

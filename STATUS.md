@@ -1,13 +1,15 @@
 # Isle of Berk Performance Patches — Public Status
 
-**Status date:** September 4, 2026
-**Last live read-only observation:** September 4, 2026 at 03:39:01 UTC
-**Current source line:** 1.3.7 development snapshot
+**Status date:** December 16, 2026
+**Last live read-only observation:** September 4, 2026 at 03:39:01 UTC (historical 1.3.7 observation)
+**Current source line:** 1.4.0 development candidate (unreleased client-performance wave)
 **Latest tagged stable release:** v1.3.4
 
 ## Executive status
 
-The public `main` source snapshot now contains the full Isle of Berk Performance Patches companion source through the 1.3.7 development candidate, including the StructureManager cache work and the earlier verified performance-patch families.
+The public `main` source snapshot now contains the 1.4.0 development candidate: the 1.3.7 companion work plus client-side packet, tick-loop, and resource-caching optimizations and Mixin fixes. Deterministic `check build`, Mixin resolution, packaged JAR audit, dedicated-server boot, and dev-client startup evidence are recorded locally; client gameplay soak and live deployment are not implied. The 1.4.0 candidate does not include the separate 1.3.8 StructureManager cache branch.
+
+The historical 1.3.7 observation below remains included for evidence context only.
 
 The live server is running the 1.3.7 candidate, and its early post-restart memory readings are substantially below the previously observed high-water mark. This is an **early positive signal**, not proof of a resolved memory leak or a measured performance improvement.
 

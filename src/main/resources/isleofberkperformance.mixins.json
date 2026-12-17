@@ -14,7 +14,13 @@
     "ADragonEggBaseMixin",
     "ShockEffectMixin",
     "FlyNodeEvaluatorMixin",
-    "StructureManagerCacheMixin"
+    "StructureManagerCacheMixin",
+    "ADragonBaseFlyingRideableFlapPacketMixin",
+    "MessageDragonFlapSoundsAccessorMixin",
+    "ADragonBaseMechanicsMixin",
+    "ADragonBaseFlyingRideableMechanicsMixin",
+    "TerribleTerrorMechanicsMixin",
+    "ADragonBaseFlyingRideableProjUserMixin"
   ],
   "client": [
     "GronckleRenderMixin",
@@ -34,6 +40,10 @@
     "SmallEggModelMixin",
     "MediumEggModelMixin",
     "LargeEggModelMixin",
+    "SmallEggGeoResourceMixin",
+    "MediumEggModelResourceMixin",
+    "ADragonLargeEggModelResourceMixin",
+    "DeadlyNadderWingLayerResourceMixin",
     "AnimationProcessorBoneCacheMixin",
     "GronckleModelResourceMixin",
     "TripleStrykeModelResourceMixin",
@@ -52,9 +62,13 @@
     "LightFuryGlowLayerResourceMixin",
     "BaseSaddleAndChestsLayerCacheMixin",
     "IoBParticleRenderMixin",
+    "IoBParticleRandomMixin",
     "ClientPacketHandlerClassMixin",
     "ClientMessageTameParticlesDragonMixin",
-    "PassengerLayerMixin"
+    "PassengerLayerMixin",
+    "ADragonBaseControlPacketMixin",
+    "TerribleTerrorControlPacketMixin",
+    "StingerPacketGateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

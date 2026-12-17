@@ -38,7 +38,11 @@ public final class MixinPluginFixture {
             "SkrillModelResourceMixin",
             "SpeedStingerModelResourceMixin",
             "SpeedStingerLeaderModelResourceMixin",
-            "ZippleBackModelResourceMixin"
+            "ZippleBackModelResourceMixin",
+            "SmallEggGeoResourceMixin",
+            "MediumEggModelResourceMixin",
+            "ADragonLargeEggModelResourceMixin",
+            "DeadlyNadderWingLayerResourceMixin"
     );
 
     private static final List<String> MUST_REMAIN_WITH_VARIANT_LOADER = List.of(
@@ -61,9 +65,9 @@ public final class MixinPluginFixture {
     private MixinPluginFixture() {}
 
     public static void main(String[] args) throws Exception {
-        require(EXPECTED_OVERLAP.size() == 13, "expected overlap set must contain exactly 13 names");
+        require(EXPECTED_OVERLAP.size() == 17, "expected overlap set must contain exactly 17 names");
         require(IsleOfBerkPerformanceMixinPlugin.VARIANT_LOADER_OVERLAP_MIXINS.equals(EXPECTED_OVERLAP),
-                "plugin skip set must equal the exact 13 model-resource Mixins");
+                "plugin skip set must equal the exact 17 resource-path Mixins");
         require("iobvariantloader".equals(IsleOfBerkPerformanceMixinPlugin.VARIANT_LOADER_MOD_ID),
                 "plugin must detect Variant Loader by mod id iobvariantloader");
         require(IsleOfBerkPerformanceMixinPlugin.EXACT_VARIANT_LOADER_VERSION.equals("2.7.0"),

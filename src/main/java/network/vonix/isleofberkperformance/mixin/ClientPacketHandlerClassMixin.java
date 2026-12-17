@@ -2,6 +2,8 @@ package network.vonix.isleofberkperformance.mixin;
 
 import com.GACMD.isleofberk.network.message.MessageShockParticle;
 import com.GACMD.isleofberk.network.message.util.ClientPacketHandlerClass;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,8 +19,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Reuses Minecraft, entity, and Skrill particle-option lookups inside the original
- * {@code handleSpawnShockParticles} loop. Control flow, {@code new Random()}, and
- * {@code nextFloat} consumption stay with the original method.
+ * {@code handleSpawnShockParticles} loop. Control flow and {@code nextFloat} consumption
+ * stay with the original method; the per-packet {@code new Random()} allocation is replaced
+ * by {@link ThreadLocalRandom}, which preserves uniform float draws without shared state.
  */
 @Mixin(value = ClientPacketHandlerClass.class, remap = false)
 public abstract class ClientPacketHandlerClassMixin {
@@ -83,6 +86,16 @@ public abstract class ClientPacketHandlerClassMixin {
             vonix$skrillParticle = cached;
         }
         return cached;
+    }
+
+    @Redirect(
+            method = "handleSpawnShockParticles",
+            at = @At(value = "NEW", target = "java/util/Random"),
+            require = 1,
+            remap = false
+    )
+    private static Random vonix$sharedShockRandom() {
+        return ThreadLocalRandom.current();
     }
 
     @Unique
